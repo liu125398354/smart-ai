@@ -19,7 +19,7 @@ import frontmatter from '@bytemd/plugin-frontmatter'
 // 样式
 import 'bytemd/dist/index.css'
 import 'katex/dist/katex.min.css'
-import 'highlight.js/styles/github.css'
+import 'highlight.js/styles/atom-one-dark.css'
 
 // ✅ 让 highlight.js 认识 mermaid，避免警告
 import hljs from 'highlight.js'
@@ -54,98 +54,130 @@ const safeContent = computed(() => {
 
 <style scoped lang="stylus">
 .markdown-body-custom
-  color inherit
-  font-family 'Segoe UI', 'Helvetica Neue', Arial, 'PingFang SC', sans-serif
+  color var(--sa-text)
+  font-family "Bahnschrift", "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif
   font-size 15px
   line-height 1.7
-  padding 1.2rem
+  padding 1rem 1.2rem
   overflow-x hidden
 
-/* 段落与标题优化 */
 :deep(p)
-  margin 0.6em 0
+  margin 0.55em 0
+
+:deep(a)
+  color var(--sa-accent)
+
+  &:hover
+    color var(--sa-accent-strong)
 
 :deep(h1)
   font-size 1.9em
   margin 1em 0 0.6em
   font-weight 700
-  border-bottom 2px solid rgba(0,0,0,0.08)
+  color #f2faf6
+  border-bottom 1px solid var(--sa-border)
   padding-bottom 0.3em
 
 :deep(h2)
   font-size 1.5em
   margin 1em 0 0.5em
   font-weight 600
-  border-bottom 1px solid rgba(0,0,0,0.05)
+  color #f2faf6
+  border-bottom 1px solid var(--sa-border)
   padding-bottom 0.2em
 
 :deep(h3)
   font-size 1.2em
   margin 0.8em 0 0.4em
   font-weight 600
+  color #e0f4ea
 
-/* 列表 */
 :deep(ul), :deep(ol)
   padding-left 1.5rem
 
-/* 表格样式 */
+:deep(li::marker)
+  color rgba(132, 241, 194, 0.64)
+
 :deep(table)
   border-collapse collapse
   margin 1em 0
   width 100%
+  overflow hidden
+  border 1px solid var(--sa-border)
+  border-radius 10px
 
 :deep(th), :deep(td)
-  border 1px solid rgba(180,180,180,0.3)
+  border 1px solid var(--sa-border)
   padding 0.5em 0.7em
 
 :deep(th)
-  background rgba(240,240,240,0.6)
+  color var(--sa-text-secondary)
+  background rgba(48, 72, 60, 0.82)
   font-weight 600
 
-/* ✅ 代码块 — 改为浅色风格 */
 :deep(pre)
-  background #f6f8fa
-  color #24292e
-  border-radius 6px
+  background #14221c
+  color #dcece5
+  border-radius 10px
   padding 0.75em 1em
   overflow-x auto
   font-size 0.9em
-  border 1px solid rgba(0,0,0,0.05)
-  box-shadow 0 2px 4px rgba(0,0,0,0.04)
+  border 1px solid var(--sa-border)
+  box-shadow 0 10px 26px rgba(0, 0, 0, 0.12)
 
 :deep(code)
-  font-family 'Fira Code', Consolas, monospace
-  background rgba(0,0,0,0.05)
-  border-radius 4px
+  font-family "Cascadia Code", Consolas, monospace
+  color #b9f4d9
+  background rgba(132, 241, 194, 0.07)
+  border-radius 5px
   padding 0.15em 0.3em
 
-/* Mermaid 图表 */
+:deep(pre code)
+  background transparent
+  color inherit
+
 :deep(.mermaid)
   background transparent
   margin 1.2em 0
   text-align center
   overflow-x auto
 
-/* KaTeX 数学公式 */
 :deep(.katex-display)
   overflow-x auto
   padding 0.5em 0
   text-align center
 
-/* 引用块 */
 :deep(blockquote)
-  border-left 4px solid rgba(0,0,0,0.15)
+  border-left 3px solid rgba(132, 241, 194, 0.46)
   padding-left 1em
-  color rgba(0,0,0,0.75)
-  background rgba(0,0,0,0.03)
+  color var(--sa-text-secondary)
+  background rgba(132, 241, 194, 0.045)
   margin 0.8em 0
+  border-radius 0 8px 8px 0
 
-/* Mermaid 图自动居中 */
-:deep(.bytemd-mermaid) {
+:deep(hr)
+  border 0
+  border-top 1px solid var(--sa-border)
+  margin 1.4em 0
+
+:deep(.bytemd)
+  background transparent
+  color inherit
+
+:deep(.markdown-body)
+  color inherit !important
+  background transparent !important
+
+:deep(.bytemd-mermaid)
   display flex
   justify-content center
-  background-color #fff
-  border-radius 6px
-  padding 0.5rem
-}
+  background rgba(19, 33, 27, 0.74)
+  border 1px solid var(--sa-border)
+  border-radius 10px
+  padding 0.75rem
+  overflow-x auto
+
+:deep(.bytemd-mermaid svg)
+  max-width 100%
+  height auto
 </style>

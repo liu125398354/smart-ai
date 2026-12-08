@@ -7,6 +7,46 @@ import { ref, onMounted, onBeforeUnmount, watch } from 'vue'
 import * as echarts from 'echarts'
 import 'echarts-gl' // ✅ 一次性导入 echarts-gl，支持所有 3D 能力
 
+echarts.registerTheme('smart-ai', {
+  color: ['#84f1c2', '#f0b36f', '#75b897', '#d8ea9a', '#ff9d90', '#9dcfbc'],
+  backgroundColor: 'transparent',
+  textStyle: {
+    color: '#aac2b7',
+    fontFamily: 'Bahnschrift, Avenir Next, PingFang SC, Microsoft YaHei, sans-serif'
+  },
+  title: {
+    textStyle: { color: '#edf8f3' },
+    subtextStyle: { color: '#71887e' }
+  },
+  legend: {
+    textStyle: { color: '#aac2b7' }
+  },
+  tooltip: {
+    backgroundColor: 'rgba(37, 55, 47, 0.97)',
+    borderColor: 'rgba(165, 217, 194, 0.2)',
+    borderWidth: 1,
+    textStyle: { color: '#edf8f3' },
+    extraCssText: 'border-radius: 10px; box-shadow: 0 14px 36px rgba(0,0,0,.28);'
+  },
+  categoryAxis: {
+    axisLine: { lineStyle: { color: 'rgba(165, 217, 194, 0.18)' } },
+    axisTick: { lineStyle: { color: 'rgba(165, 217, 194, 0.18)' } },
+    axisLabel: { color: '#9ab1a6' },
+    splitLine: { lineStyle: { color: 'rgba(165, 217, 194, 0.08)' } }
+  },
+  valueAxis: {
+    axisLine: { lineStyle: { color: 'rgba(165, 217, 194, 0.18)' } },
+    axisTick: { lineStyle: { color: 'rgba(165, 217, 194, 0.18)' } },
+    axisLabel: { color: '#9ab1a6' },
+    splitLine: { lineStyle: { color: 'rgba(165, 217, 194, 0.08)' } }
+  },
+  splitArea: {
+    areaStyle: {
+      color: ['rgba(255, 255, 255, 0.012)', 'rgba(255, 255, 255, 0.025)']
+    }
+  }
+})
+
 const props = defineProps({
   type: {
     type: String,
@@ -69,7 +109,7 @@ function getOptionByType() {
     if (t === 'bar3d') {
       return {
         ...base3D,
-        visualMap: opt.visualMap || { max: 20, inRange: { color: ['#74add1', '#f46d43'] } },
+        visualMap: opt.visualMap || { max: 20, inRange: { color: ['#65d9a8', '#f0b36f'] } },
         series: [
           {
             type: 'bar3D',
@@ -114,7 +154,7 @@ function getOptionByType() {
           regionHeight: 2,
           realisticMaterial: { roughness: 0.6 },
           viewControl: { distance: 120 },
-          environment: '#000'
+          environment: '#101a16'
         },
         series: [
           {
@@ -176,7 +216,7 @@ function getOptionByType() {
           type: 'pie',
           radius: ['40%', '70%'],
           data: opt.data || [],
-          itemStyle: { borderRadius: 6, borderColor: '#fff', borderWidth: 2 },
+          itemStyle: { borderRadius: 6, borderColor: '#1c2d25', borderWidth: 2 },
           label: { show: false },
           emphasis: { label: { show: true, fontSize: 14, fontWeight: 'bold' } }
         }
@@ -265,7 +305,7 @@ async function ensureMapRegistered(option) {
 async function render() {
   if (!root.value) return
   if (!instance) {
-    instance = echarts.init(root.value)
+    instance = echarts.init(root.value, 'smart-ai')
     window.addEventListener('resize', handleResize)
   }
 

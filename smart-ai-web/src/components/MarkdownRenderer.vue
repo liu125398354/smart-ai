@@ -59,7 +59,48 @@ const safeContent = computed(() => {
 </script>
 
 <style scoped lang="stylus">
-/* 防止公式溢出容器 */
+.markdown-body
+  color var(--sa-text)
+  background transparent !important
+  font-family "Bahnschrift", "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif
+  font-size 15px
+  line-height 1.72
+  padding 1rem 1.2rem
+
+  :deep(a)
+    color var(--sa-accent)
+
+  :deep(h1),
+  :deep(h2)
+    color #f2faf6
+    border-bottom-color var(--sa-border)
+
+  :deep(code)
+    color #b9f4d9
+    background rgba(132, 241, 194, 0.07)
+
+  :deep(pre)
+    color #dcece5
+    background #14221c
+    border 1px solid var(--sa-border)
+    border-radius 10px
+
+  :deep(blockquote)
+    color var(--sa-text-secondary)
+    background rgba(132, 241, 194, 0.045)
+    border-left-color rgba(132, 241, 194, 0.46)
+
+  :deep(table)
+    border 1px solid var(--sa-border)
+
+  :deep(th),
+  :deep(td)
+    border-color var(--sa-border)
+
+  :deep(th)
+    color var(--sa-text-secondary)
+    background rgba(48, 72, 60, 0.82)
+
 :deep(.katex-display)
   overflow-x: auto
   overflow-y: hidden

@@ -5,6 +5,7 @@ import { createPinia } from 'pinia'
 
 import Antd from 'ant-design-vue'
 import './assets/css/reset.styl'
+import './assets/css/theme.styl'
 
 import ellipsisTitle from '@/directives/v-ellipsis-title.js'
 

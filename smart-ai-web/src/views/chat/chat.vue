@@ -48,7 +48,7 @@
         <a-button type="default" @click="toggleChartAgent">
           {{ showChartAgent ? '关闭图表智能体' : '开启图表智能体' }}
         </a-button>
-        <span v-if="showChartAgent" style="color: #999">已开启：直接用自然语言描述要画的图表</span>
+        <span v-if="showChartAgent" class="agent-hint">已开启：直接用自然语言描述要画的图表</span>
       </div>
       <div v-if="messageList.length === 0" class="no-message">
         你好，我是SmartAI，很高兴见到你！
@@ -660,24 +660,32 @@ function toggleBtn(direction) {
 <style scoped lang="stylus">
 .chat-container
   position absolute
-  top 60px
-  bottom 15px
-  left 15px
-  right 15px
+  inset 16px
   overflow hidden
   display flex
-  border 1px solid #ccc
-  border-radius 5px
+  min-width 0
+  background rgba(23, 38, 31, 0.78)
+  border 1px solid var(--sa-border)
+  border-radius var(--sa-radius-lg)
+  box-shadow var(--sa-shadow)
+  backdrop-filter blur(22px) saturate(1.12)
+
   .list-hide
     flex 0 0 0 !important
     width 0 !important
     transform translateX(-260px)
-    transition-duration 0.3s
+    opacity 0
+    transition flex-basis 0.3s var(--sa-ease), width 0.3s var(--sa-ease), transform 0.3s var(--sa-ease), opacity 0.2s ease
+
   .chat-list
     position relative
-    flex  0 0 260px
-    width 260px
-    transition-duration 0.3s
+    flex 0 0 276px
+    width 276px
+    min-width 0
+    overflow hidden
+    background rgba(28, 45, 37, 0.76)
+    transition flex-basis 0.3s var(--sa-ease), width 0.3s var(--sa-ease), transform 0.3s var(--sa-ease), opacity 0.2s ease
+
     &::after
       content ""
       position absolute
@@ -685,163 +693,354 @@ function toggleBtn(direction) {
       right 0
       bottom 0
       width 1px
-      background #efeff5
+      background var(--sa-border)
+
     .top-new
-      text-align center
-      margin 20px
+      margin 16px
+
+      :deep(.ant-btn)
+        width 100%
+
     .list
-      width 260px
+      width 276px
       display flex
       flex-direction column
-      gap 10px
-      padding 0 20px
-      height calc(100% - 72px)
+      gap 8px
+      padding 0 14px
+      height calc(100% - 68px)
       overflow-y auto
+
       .conversation
+        position relative
         display flex
         align-items center
-        gap 10px
-        padding 15px 10px
-        border 1px solid #e5e7eb
-        border-radius 5px
+        gap 9px
+        min-height 46px
+        padding 11px 12px
+        color var(--sa-text-secondary)
+        background rgba(39, 59, 50, 0.5)
+        border 1px solid transparent
+        border-radius 10px
         cursor pointer
+        transition background-color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--sa-ease), color 0.2s ease
+
+        :deep(.anticon)
+          flex 0 0 auto
+          color var(--sa-text-muted)
+          transition color 0.2s ease
+
         &:hover
-          background-color #f5f5f5
+          color var(--sa-text)
+          background rgba(48, 73, 60, 0.74)
+          border-color var(--sa-border)
+          transform translateX(2px)
+
+          :deep(.anticon)
+            color var(--sa-accent)
+
         &:first-child
-          margin-top 15px
+          margin-top 6px
+
         &:last-child
-          margin-bottom 15px
+          margin-bottom 10px
+
         .part-text
           flex 1
           overflow hidden
           white-space nowrap
           text-overflow ellipsis
+
+        :deep(.ant-input)
+          min-width 0
+
       .selected
-        border-color #1677ff
-        background-color #f5f5f5
-        color #1677ff
+        color var(--sa-accent-strong)
+        background linear-gradient(100deg, rgba(61, 99, 80, 0.88), rgba(42, 68, 55, 0.82))
+        border-color rgba(132, 241, 194, 0.3)
+        box-shadow 0 0 18px rgba(76, 225, 164, 0.06) inset
+
+        &::before
+          content ""
+          position absolute
+          left -1px
+          top 10px
+          bottom 10px
+          width 2px
+          background var(--sa-accent)
+          border-radius 2px
+          box-shadow 0 0 10px rgba(132, 241, 194, 0.5)
+
   .chat-record
     position relative
     flex 1
+    min-width 0
     display flex
     flex-direction column
-    //overflow hidden // 必须设置聊天内容才能随窗口自适应
-    //min-width 0
+    background linear-gradient(160deg, rgba(27, 43, 36, 0.64), rgba(20, 33, 27, 0.8))
+
     .toggle-container
       position absolute
       left 0
       top 50%
-      width 24px
-      height 24px
+      width 26px
+      height 26px
       transform translate(-50%, -50%)
-      background #ffffff
-      border 1px solid rgb(239, 239, 245)
-      box-shadow: 0 2px 4px 0 rgba(0, 0, 0, .06)
+      background rgba(40, 61, 51, 0.96)
+      border 1px solid var(--sa-border)
+      box-shadow 0 6px 18px rgba(0, 0, 0, 0.25)
       border-radius 50%
       cursor pointer
       z-index 1
+      transition background-color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--sa-ease)
+
+      &:hover
+        background rgba(52, 78, 65, 0.98)
+        border-color var(--sa-border-strong)
+        transform translate(-50%, -50%) scale(1.06)
+
       .toggle-btn
         display inline-block
-        width 24px
-        height 24px
-        line-height 24px
+        width 26px
+        height 26px
+        line-height 26px
         text-align center
-        color #b4bbc4
+        color var(--sa-accent)
+
     .chat-agent
-      padding 10px
-      border-bottom 1px solid #efeff5
+      min-height 52px
+      padding 9px 18px
+      background rgba(33, 52, 43, 0.44)
+      border-bottom 1px solid var(--sa-border)
       display flex
       gap 10px
       align-items center
+
+      .agent-hint
+        color var(--sa-text-muted)
+        font-size 12px
+
     .no-message
       flex 1
       display flex
+      flex-direction column
       justify-content center
       align-items center
-      font-size 20px
+      gap 16px
+      padding 32px
+      color var(--sa-text-secondary)
+      font-size 18px
+      text-align center
+      letter-spacing 0.01em
+
+      &::before
+        content ""
+        width 58px
+        height 58px
+        background radial-gradient(circle at 35% 30%, rgba(205, 255, 233, 0.88), rgba(120, 235, 183, 0.2) 36%, transparent 68%), rgba(65, 109, 87, 0.4)
+        border 1px solid rgba(155, 247, 207, 0.28)
+        border-radius 50%
+        box-shadow 0 0 42px rgba(83, 232, 172, 0.16), 0 0 0 10px rgba(132, 241, 194, 0.025)
+        animation welcome-pulse 3.2s ease-in-out infinite
+
     .chat-wrapper
       flex 1
+      min-height 0
       overflow hidden
+
     .chat-ul
-      padding 15px 15px 0
+      padding 20px clamp(14px, 3vw, 40px) 0
 
     .chat-item
+      animation message-in 0.3s var(--sa-ease) both
+
       &:hover .chat-right .chat-copy
         display block
+
       &:hover .chat-left .chat-copy
         display block
+
       .chat-right
-        padding-bottom 30px
+        padding-bottom 34px
         display flex
         flex-direction row-reverse
+
         .chat-right-content
           position relative
           margin-right 10px
-          min-width 0 // 适应内容宽度
+          min-width 0
+          max-width calc(100% - 48px)
+
           .chat-right-time
             text-align right
+
           .chat-content
-            padding 8px
-            border-radius 5px
-            background #c6d3e6
-            color rgba(0, 0, 0, 0.85)
+            padding 10px 14px
+            border 1px solid rgba(159, 219, 192, 0.13)
+            border-radius 14px 4px 14px 14px
+            background rgba(54, 78, 67, 0.88)
+            color var(--sa-text)
             font-size 14px
+            box-shadow 0 10px 24px rgba(2, 9, 6, 0.12)
+
         .chat-copy
           display none
           position absolute
           left 0
-          bottom -22px
+          bottom -24px
           cursor pointer
-          color #b4bbc4
+          color var(--sa-text-muted)
           font-size 12px
+
           .copy
             margin-right 10px
+
       .chat-left
-        padding-bottom 30px
+        padding-bottom 34px
         display flex
+
         .chat-left-content
           position relative
           margin-left 10px
-          min-width 0 // 适应内容宽度
+          min-width 0
           flex 1
+
         .chat-copy
           display none
           position absolute
           right 0
-          bottom -22px
+          bottom -24px
           cursor pointer
-          color #b4bbc4
+          color var(--sa-text-muted)
           font-size 12px
+
           .copy
             margin-right 10px
+
+      .chat-copy span
+        padding 3px 7px
+        border-radius 6px
+        transition color 0.2s ease, background-color 0.2s ease
+
+        &:hover
+          color var(--sa-accent)
+          background rgba(132, 241, 194, 0.07)
+
       .avatar
-        display inline-block
-        width 35px
-        height 35px
-        line-height 35px
-        background #82bf64
+        display inline-flex
+        align-items center
+        justify-content center
+        width 36px
+        height 36px
+        color #07130e
+        background linear-gradient(145deg, #9bf6cf, #5ed7a6)
         border-radius 50%
-        color #fff
+        border 1px solid rgba(205, 255, 235, 0.34)
+        box-shadow 0 0 20px rgba(94, 215, 166, 0.12)
+        font-family "Cascadia Code", Consolas, monospace
+        font-size 12px
+        font-weight 700
         text-align center
+
       .my
-        background #7eafdd
+        color #f8f3e9
+        background linear-gradient(145deg, #c88c5d, #9e623e)
+        border-color rgba(255, 210, 174, 0.28)
+
       .chat-time
-        margin-bottom 5px
-        color #b4bbc4
+        margin-bottom 6px
+        color var(--sa-text-muted)
+        font-size 11px
+
       .chat-marked
-        padding 8px
-        border-radius 5px
+        padding 10px 14px
+        border 1px solid rgba(159, 219, 192, 0.1)
+        border-radius 4px 14px 14px 14px
         font-size 14px
-        background #d5e6cd
+        background rgba(34, 52, 43, 0.86)
+        box-shadow 0 10px 24px rgba(2, 9, 6, 0.1)
+
     .chat-bottom
       display flex
       align-items center
-      padding 20px 0
+      padding 13px 0 15px
+      background rgba(24, 39, 32, 0.66)
+      border-top 1px solid var(--sa-border)
+      backdrop-filter blur(18px)
+
       .chat-input
         flex 1
-        margin 0 15px
+        margin 0 14px
+
+        :deep(.ant-input)
+          min-height 44px
+          padding-top 10px
+          padding-bottom 10px
+
       .chat-send
-        margin-right 15px
+        margin-right 14px
         display flex
         align-items center
+
+        :deep(.ant-btn)
+          min-width 86px
+
+@media (max-width: 900px)
+  .chat-container
+    .chat-list
+      flex-basis 240px
+      width 240px
+
+      .list
+        width 240px
+
+@media (max-width: 680px)
+  .chat-container
+    inset 10px
+    border-radius 14px
+
+    .chat-list
+      flex-basis 210px
+      width 210px
+
+      .list
+        width 210px
+        padding 0 10px
+
+      .top-new
+        margin 10px
+
+    .chat-record
+      .chat-agent
+        padding 8px 12px
+
+        .agent-hint
+          display none
+
+      .chat-ul
+        padding 14px 12px 0
+
+      .chat-bottom
+        .chat-send :deep(.ant-btn)
+          min-width 44px
+          padding-inline 12px
+
+          span:not(.anticon)
+            display none
+
+@keyframes message-in
+  from
+    opacity 0
+    transform translateY(6px)
+  to
+    opacity 1
+    transform translateY(0)
+
+@keyframes welcome-pulse
+  0%,
+  100%
+    transform scale(0.98)
+    opacity 0.82
+  50%
+    transform scale(1.04)
+    opacity 1
 </style>

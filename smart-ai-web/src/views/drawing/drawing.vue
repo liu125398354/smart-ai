@@ -66,8 +66,8 @@
         <a-progress
           :percent="progress"
           :stroke-color="{
-            from: '#108ee9',
-            to: '#87d068'
+            from: '#78e9b8',
+            to: '#f0b36f'
           }"
           status="active"
           :stroke-width="15"
@@ -161,57 +161,191 @@ function makePicture() {
 <style scoped lang="stylus">
 .drawing-wrapper
   position absolute
-  top 60px
-  bottom 15px
-  left 15px
-  right 15px
+  inset 16px
   overflow hidden
   display flex
-  border 1px solid #ccc
-  border-radius 5px
+  background rgba(23, 38, 31, 0.78)
+  border 1px solid var(--sa-border)
+  border-radius var(--sa-radius-lg)
+  box-shadow var(--sa-shadow)
+  backdrop-filter blur(22px) saturate(1.12)
+
   .drawing-left
-    flex 1
-    min-width 290px
+    flex 0 0 clamp(300px, 31vw, 390px)
+    min-width 0
+    padding 24px
     overflow-y auto
-    padding 12px
-    background #fff
+    background rgba(28, 45, 37, 0.8)
+    border-right 1px solid var(--sa-border)
+
+    :deep(.ant-form-item)
+      margin-bottom 18px
+
+    :deep(.ant-form-item-label)
+      padding-bottom 7px
+
+    :deep(.ant-input)
+      padding 10px 12px
+      resize none
+
     .prompt
-      margin-bottom 5px
+      position relative
+      margin 2px 0 8px
+      padding-left 12px
+      color var(--sa-text-secondary)
+      font-size 12px
+      font-weight 600
+      letter-spacing 0.08em
+
+      &::before
+        content ""
+        position absolute
+        left 0
+        top 4px
+        bottom 4px
+        width 2px
+        background linear-gradient(var(--sa-accent), rgba(132, 241, 194, 0.12))
+        border-radius 2px
+
     .number
       margin-bottom 10px
       margin-right 10px
-      width: 110px
+      width 122px
+
     .generated
-      width 180px
+      width 100%
+      height 46px
+      margin-top 8px
       text-align center
-      background #7fce59
-      color #fff
-      height 35px
-      line-height 35px
-      border-radius 5px
+      color #06130d
+      font-size 14px
+      font-weight 700
+      line-height 46px
+      letter-spacing 0.1em
+      background linear-gradient(105deg, #7ee9bb, #b8f6d6)
+      border 1px solid rgba(205, 255, 235, 0.22)
+      border-radius 10px
+      box-shadow 0 0 26px rgba(90, 233, 173, 0.12)
       cursor pointer
+      user-select none
+      transition transform 0.2s var(--sa-ease), box-shadow 0.2s ease, filter 0.2s ease
+
       &:hover
-        background #69c03e
+        box-shadow 0 0 34px rgba(102, 240, 182, 0.22)
+        filter brightness(1.05)
+        transform translateY(-1px)
+
+      &:active
+        transform translateY(1px)
+
   .drawing-right
     position relative
-    flex 2
+    flex 1
+    min-width 0
     display flex
     flex-direction column
-    padding 10px
-    background #fff
+    padding 18px
+    background linear-gradient(160deg, rgba(27, 43, 36, 0.62), rgba(19, 32, 26, 0.8))
+
     &::after
       content ""
       position absolute
-      top 0
-      left 0
-      bottom 0
-      width 1px
-      background #efeff5
+      inset 0
+      pointer-events none
+      background radial-gradient(circle at 50% 45%, rgba(103, 160, 134, 0.8) 0.6px, transparent 0.8px)
+      background-size 24px 24px
+      opacity 0.12
+
     .progress
+      position relative
+      z-index 1
+      margin 0 auto 8px
+      padding 14px 18px
+      color var(--sa-text-secondary)
       text-align center
-      color #949292
+      font-size 13px
+      background rgba(38, 58, 49, 0.72)
+      border 1px solid var(--sa-border)
+      border-radius 12px
+      box-shadow 0 12px 30px rgba(0, 0, 0, 0.14)
+
+      :deep(.ant-progress)
+        min-width 280px
+
     .img-wrapper
+      position relative
+      z-index 1
       flex 1
-      display flex
-      align-items center
+      min-height 0
+      display grid
+      grid-template-columns repeat(auto-fit, minmax(180px, 1fr))
+      gap 16px
+      align-content center
+      padding 18px
+      overflow auto
+
+      &:empty
+        display flex
+        align-items center
+        justify-content center
+
+        &::before
+          content "等待灵感落笔 / GENERATION OUTPUT"
+          padding 28px 32px
+          color rgba(162, 201, 184, 0.46)
+          font-family "Cascadia Code", Consolas, monospace
+          font-size 11px
+          letter-spacing 0.13em
+          text-align center
+          border 1px dashed rgba(165, 217, 194, 0.16)
+          border-radius 14px
+          background rgba(38, 58, 49, 0.25)
+
+      > div
+        display flex
+        align-items center
+        justify-content center
+        min-width 0
+
+      :deep(.ant-image)
+        width 100%
+
+      :deep(.ant-image-img)
+        width 100%
+        max-height calc(100dvh - 210px)
+        object-fit contain
+        border 1px solid var(--sa-border)
+        border-radius 14px
+        box-shadow 0 18px 44px rgba(0, 0, 0, 0.22)
+        transition transform 0.28s var(--sa-ease), box-shadow 0.28s ease
+
+        &:hover
+          transform translateY(-3px)
+          box-shadow 0 24px 54px rgba(0, 0, 0, 0.3)
+
+@media (max-width: 760px)
+  .drawing-wrapper
+    inset 10px
+    flex-direction column
+    border-radius 14px
+
+    .drawing-left
+      flex 0 0 auto
+      max-height 48%
+      padding 16px
+      border-right 0
+      border-bottom 1px solid var(--sa-border)
+
+    .drawing-right
+      padding 12px
+
+      .progress
+        width 100%
+
+        :deep(.ant-progress)
+          min-width 0
+
+      .img-wrapper
+        grid-template-columns repeat(auto-fit, minmax(130px, 1fr))
+        padding 12px
 </style>

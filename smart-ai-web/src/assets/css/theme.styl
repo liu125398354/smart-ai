@@ -1,0 +1,286 @@
+:root
+  color-scheme dark
+  --sa-bg #1a2922
+  --sa-bg-deep #13211b
+  --sa-surface #24382f
+  --sa-surface-raised #2b4036
+  --sa-surface-soft #30473c
+  --sa-input #21332b
+  --sa-text #edf8f3
+  --sa-text-secondary #aac2b7
+  --sa-text-muted #71887e
+  --sa-accent #84f1c2
+  --sa-accent-strong #b7f8d8
+  --sa-warm #f0b36f
+  --sa-danger #ff8b8b
+  --sa-border rgba(165, 217, 194, 0.18)
+  --sa-border-strong rgba(165, 235, 204, 0.32)
+  --sa-shadow 0 24px 70px rgba(2, 9, 6, 0.38)
+  --sa-radius 12px
+  --sa-radius-lg 18px
+  --sa-ease cubic-bezier(0.22, 1, 0.36, 1)
+
+html,
+body,
+#app
+  width 100%
+  height 100%
+  min-height 0
+  overflow hidden
+  background var(--sa-bg)
+
+body
+  color var(--sa-text)
+  background radial-gradient(circle at 50% 42%, rgba(96, 143, 124, 0.2), transparent 48%), var(--sa-bg)
+  font-family "Bahnschrift", "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif
+  -webkit-font-smoothing antialiased
+  -moz-osx-font-smoothing grayscale
+
+::selection
+  color #06130d
+  background var(--sa-accent-strong)
+
+::-webkit-scrollbar
+  width 7px
+  height 7px
+
+::-webkit-scrollbar-thumb
+  background rgba(144, 206, 178, 0.28)
+  border 2px solid transparent
+  border-radius 999px
+  background-clip padding-box
+
+::-webkit-scrollbar-thumb:hover
+  background rgba(144, 226, 188, 0.46)
+  background-clip padding-box
+
+::-webkit-scrollbar-track
+  background transparent
+
+a
+  color var(--sa-accent)
+  transition color 0.2s ease
+
+button,
+input,
+textarea,
+select
+  caret-color var(--sa-accent)
+
+.ant-btn
+  min-height 36px
+  border-radius 10px
+  font-weight 600
+  letter-spacing 0.01em
+  transition transform 0.2s var(--sa-ease), box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease
+
+  &:not(:disabled):active
+    transform translateY(1px)
+
+.ant-btn-primary
+  color #06130d
+  border-color transparent
+  background linear-gradient(105deg, #7ee9bb, #b8f6d6)
+  box-shadow 0 0 24px rgba(90, 233, 173, 0.12)
+
+  &:not(:disabled):hover,
+  &:not(:disabled):focus
+    color #06130d
+    border-color transparent
+    background linear-gradient(105deg, #91f2c7, #c8f9e0)
+    box-shadow 0 0 32px rgba(102, 240, 182, 0.22)
+
+.ant-btn-default,
+.ant-btn-dashed
+  color var(--sa-text-secondary)
+  background rgba(38, 58, 49, 0.82)
+  border-color var(--sa-border)
+
+  &:not(:disabled):hover,
+  &:not(:disabled):focus
+    color var(--sa-accent-strong)
+    background rgba(48, 72, 60, 0.92)
+    border-color var(--sa-border-strong)
+
+.ant-btn-dashed
+  border-style dashed
+
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-input-number,
+.ant-input-number-group-wrapper,
+.ant-select-selector,
+.ant-picker
+  color var(--sa-text)
+  background var(--sa-input) !important
+  border-color var(--sa-border) !important
+  border-radius 10px !important
+  box-shadow none !important
+  transition border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease
+
+.ant-input::placeholder,
+.ant-input-number-input::placeholder
+  color var(--sa-text-muted)
+
+.ant-input:hover,
+.ant-input-affix-wrapper:hover,
+.ant-input-number:hover,
+.ant-select:hover .ant-select-selector,
+.ant-picker:hover
+  background #273c32 !important
+  border-color rgba(139, 235, 192, 0.32) !important
+
+.ant-input:focus,
+.ant-input-affix-wrapper-focused,
+.ant-input-affix-wrapper:focus-within,
+.ant-input-number-focused,
+.ant-select-focused .ant-select-selector,
+.ant-picker-focused
+  background #293f35 !important
+  border-color rgba(126, 241, 193, 0.68) !important
+  box-shadow 0 0 0 3px rgba(98, 232, 176, 0.08), 0 0 24px rgba(65, 218, 157, 0.04) !important
+
+.ant-input-affix-wrapper .ant-input
+  background transparent !important
+
+.ant-input-prefix,
+.ant-input-password-icon,
+.ant-input-number-group-addon,
+.ant-select-arrow
+  color var(--sa-text-muted) !important
+
+.ant-input-number-group-addon
+  background rgba(48, 72, 60, 0.72) !important
+  border-color var(--sa-border) !important
+
+.ant-form-item-label > label
+  color var(--sa-text-secondary) !important
+  font-size 13px
+
+.ant-form-item-explain-error
+  color var(--sa-danger) !important
+
+.ant-slider
+  .ant-slider-rail
+    background rgba(136, 181, 160, 0.14)
+
+  .ant-slider-track
+    background linear-gradient(90deg, #78e9b8, #bcf6d8)
+
+  .ant-slider-handle::after
+    background #dffbed
+    box-shadow 0 0 0 2px #7cebbb, 0 0 14px rgba(124, 235, 187, 0.4)
+
+  .ant-slider-mark-text
+    color var(--sa-text-muted)
+
+.ant-progress
+  .ant-progress-inner
+    background rgba(151, 203, 181, 0.1)
+
+.ant-modal-mask
+  background rgba(4, 11, 8, 0.68)
+  backdrop-filter blur(7px)
+
+.ant-modal
+  .ant-modal-content
+    color var(--sa-text)
+    background linear-gradient(145deg, rgba(39, 57, 50, 0.98), rgba(25, 39, 33, 0.99))
+    border 1px solid var(--sa-border)
+    border-radius var(--sa-radius-lg)
+    box-shadow 0 34px 100px rgba(0, 0, 0, 0.5)
+
+  .ant-modal-header
+    background transparent
+
+  .ant-modal-title
+    color var(--sa-text)
+
+  .ant-modal-close
+    color var(--sa-text-muted)
+
+    &:hover
+      color var(--sa-accent)
+      background rgba(126, 241, 193, 0.08)
+
+.ant-modal-root .ant-modal-wrap
+  animation modal-wrap-in 0.22s ease both
+
+.ant-message-notice-content
+  color var(--sa-text)
+  background rgba(37, 55, 47, 0.97)
+  border 1px solid var(--sa-border)
+  border-radius 10px
+  box-shadow var(--sa-shadow)
+  backdrop-filter blur(16px)
+
+.ant-message-error .ant-message-notice-content
+  border-color rgba(255, 139, 139, 0.24)
+
+.ant-menu
+  color var(--sa-text-secondary)
+  background transparent !important
+  border-bottom 0 !important
+
+.ant-menu-horizontal > .ant-menu-item-selected::after
+  border-bottom-color var(--sa-accent) !important
+
+.ant-menu-horizontal > .ant-menu-item,
+.ant-menu-horizontal > .ant-menu-submenu
+  transition color 0.2s ease, background-color 0.2s ease
+
+.ant-menu-horizontal > .ant-menu-item:hover,
+.ant-menu-horizontal > .ant-menu-item-selected
+  color var(--sa-accent-strong) !important
+  background rgba(123, 238, 188, 0.055) !important
+
+.ant-menu-horizontal > .ant-menu-item::after
+  transition border-color 0.2s ease
+
+.ant-image-preview-mask
+  background rgba(4, 11, 8, 0.82)
+
+.ant-image-preview-img
+  border-radius 12px
+  box-shadow var(--sa-shadow)
+
+.ant-tooltip-inner
+  color var(--sa-text)
+  background rgba(33, 51, 43, 0.98)
+  border 1px solid var(--sa-border)
+  border-radius 8px
+
+.route-fade-enter-active,
+.route-fade-leave-active,
+.page-shift-enter-active,
+.page-shift-leave-active
+  transition opacity 0.24s ease, transform 0.24s var(--sa-ease), filter 0.24s ease
+
+.route-fade-enter-from,
+.page-shift-enter-from
+  opacity 0
+  transform translateY(8px)
+  filter blur(3px)
+
+.route-fade-leave-to,
+.page-shift-leave-to
+  opacity 0
+  transform translateY(-5px)
+  filter blur(2px)
+
+@keyframes modal-wrap-in
+  from
+    opacity 0
+    transform translateY(8px) scale(0.985)
+  to
+    opacity 1
+    transform translateY(0) scale(1)
+
+@media (prefers-reduced-motion: reduce)
+  *,
+  *::before,
+  *::after
+    scroll-behavior auto !important
+    animation-duration 0.01ms !important
+    animation-iteration-count 1 !important
+    transition-duration 0.01ms !important
